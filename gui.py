@@ -1,14 +1,24 @@
+from vault import PasswordVault
 import customtkinter as ctk
+
+vault = PasswordVault()
 
 #add password function
 def add_password():
-    website = website_entry.get()
-    username = username_entry.get()
-    password = password_entry.get()
+    def add_password():
+        website = website_entry.get()
+        username = username_entry.get()
+        password = password_entry.get()
 
-    print("Website:", website)
-    print("Username:", username)
-    print("Password entered!")
+    if website == "" or username == "" or password == "":
+        print("All fields are required")
+        return
+
+    vault.add_password(website, username, password)
+
+    website_entry.delete(0, "end")
+    username_entry.delete(0, "end")
+    password_entry.delete(0, "end")
 
 
 #change appearance

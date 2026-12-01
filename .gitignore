@@ -1,0 +1,4 @@
+vault_data.json
+venv/
+venv-old/
+__pycache__/
