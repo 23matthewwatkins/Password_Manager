@@ -1,9 +1,10 @@
 from vault import PasswordVault
+import password_generator
 
 def display_menu():
     #Function displays options for the user to enter, doesn't include input yet
     print("---------------------------")
-    print("1: Add Password\n2: View Passwords\n3: Search Passwords\n4: Delete Password\n5: Exit")
+    print("1: Add Password\n2: View Passwords\n3: Search Passwords\n4: Delete Password\n5: Password Generator\n6: Exit")
 
 #Main function
 def main():
@@ -45,8 +46,22 @@ def main():
 
             vault.delete_password(website)
         
-        #if user chooses to quit the program
+        #if user chooes to generate random password
         elif choice == "5":
+            password_length = int(input("Password Length: ")) #asks user for how long the random password should be
+            password = password_generator.password_generator(password_length) #calls function to generate random password
+            print("Your password: " + password) #displays password for user to see
+            
+            #asks user if they want to save password to a website
+            save_password = input("Do you wish to save the password (y/n): ")
+        
+            if save_password.upper() == "Y" or "YES": #if user says Yes, the login info is saved
+                website = input("Enter Website: ") #website user wants saved
+                username = input("Enter Username: ") #username user wants saved
+                vault.add_password(website, username, password)
+
+        #if user chooses to quit the program
+        elif choice == "6":
             print("Ending password manager.")
             break
 
