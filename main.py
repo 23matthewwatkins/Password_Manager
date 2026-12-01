@@ -5,9 +5,6 @@ def display_menu():
     print("---------------------------")
     print("1: Add Password\n2: View Passwords\n3: Search Passwords\n4: Delete Password\n5: Exit")
 
-
-display_menu()
-
 #Main function
 def main():
     vault = PasswordVault()

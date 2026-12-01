@@ -1,1 +1,12 @@
-[]
+[
+    {
+        "website": "google.com",
+        "username": "matthew",
+        "password": "watkins"
+    },
+    {
+        "website": "youtube.com",
+        "username": "matthew",
+        "password": "Watkins"
+    }
+]
