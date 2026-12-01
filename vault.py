@@ -1,8 +1,10 @@
-class PasswordVault:
-    
+import json
+import os
+
+class PasswordVault:   
     def __init__(self):
         self.credentials = []
-
+        self.load_passwords() #checks for other accounts
 
     #function for adding a new account to the vault
     def add_password(self, website, username, password):
@@ -14,6 +16,7 @@ class PasswordVault:
         }
 
         self.credentials.append(account)
+        self.save_passwords()
 
         print("\nAccount successfully added!")
 
@@ -55,8 +58,21 @@ class PasswordVault:
         for account in self.credentials:
             if account["website"].lower() == website.lower():
                 self.credentials.remove(account)
+                self.save_passwords()
                 print("\nAccount successfully deleted!")
 
                 return
 
         print("\nAccount not found.")
+
+    #saves accounts to a file
+def save_passwords(self):
+    with open("vault_data.json", "w") as file:
+        json.dump(self.credentials, file, indent=4)
+
+
+#loads accounts from a file
+def load_passwords(self):
+    if os.path.exists("vault_data.json"):
+        with open("vault_data.json", "r") as file:
+            self.credentials = json.load(file)
