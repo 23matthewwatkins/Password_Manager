@@ -1,4 +1,6 @@
+secret.key
+secret.key.backup
 vault_data.json
+vault_data.enc
 venv/
-venv-old/
 __pycache__/
